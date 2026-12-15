@@ -29,8 +29,8 @@
     <distributionManagement>
         <repository>
             <id>github</id>
-            <name>GitHub Packages - Yggdrasil-Java</name>
-            <url>https://maven.pkg.github.com/Yggdrasil-Java/yggdrasil-core</url>
+            <name>GitHub Packages - Yggdrasil-java</name>
+            <url>https://maven.pkg.github.com/Yggdrasil-java/yggdrasil-core</url>
         </repository>
     </distributionManagement>
 
