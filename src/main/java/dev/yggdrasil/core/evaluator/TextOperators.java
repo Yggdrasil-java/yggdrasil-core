@@ -185,34 +185,33 @@ public final class TextOperators {
     }
 
     private static int levenshteinDistance(String a, String b) {
-        if (a.length() < b.length()) {
-            String tmp = a;
-            a = b;
-            b = tmp;
-        }
         int m = a.length();
         int n = b.length();
-        int[] prev = new int[n + 1];
-        int[] curr = new int[n + 1];
+        int[][] dp = new int[m + 1][n + 1];
 
+        for (int i = 0; i <= m; i++) {
+            dp[i][0] = i;
+        }
         for (int j = 0; j <= n; j++) {
-            prev[j] = j;
+            dp[0][j] = j;
         }
 
         for (int i = 1; i <= m; i++) {
-            curr[0] = i;
             char ca = a.charAt(i - 1);
             for (int j = 1; j <= n; j++) {
-                int cost = (ca == b.charAt(j - 1)) ? 0 : 1;
-                curr[j] = Math.min(
-                    Math.min(curr[j - 1] + 1, prev[j] + 1),
-                    prev[j - 1] + cost
+                char cb = b.charAt(j - 1);
+                int cost = (ca == cb) ? 0 : 1;
+                int value = Math.min(
+                    Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1),
+                    dp[i - 1][j - 1] + cost
                 );
+                // Optimal String Alignment (Damerau-Levenshtein) for adjacent character transpositions
+                if (i > 1 && j > 1 && ca == b.charAt(j - 2) && a.charAt(i - 2) == cb) {
+                    value = Math.min(value, dp[i - 2][j - 2] + 1);
+                }
+                dp[i][j] = value;
             }
-            int[] swap = prev;
-            prev = curr;
-            curr = swap;
         }
-        return prev[n];
+        return dp[m][n];
     }
 }

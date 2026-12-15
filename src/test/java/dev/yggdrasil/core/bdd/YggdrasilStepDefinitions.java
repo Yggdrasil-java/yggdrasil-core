@@ -43,6 +43,7 @@ import dev.yggdrasil.core.simulation.SimulationReport;
 import dev.yggdrasil.core.validation.ModelRevisionValidator;
 import dev.yggdrasil.core.validation.ValidationResult;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.ParameterType;
 import io.cucumber.java.pt.Dado;
 import io.cucumber.java.pt.E;
 import io.cucumber.java.pt.Então;
@@ -62,6 +63,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class YggdrasilStepDefinitions {
+
+    @ParameterType("-?\\d+(?:[.,]\\d+)?")
+    public double decimal(String raw) {
+        return Double.parseDouble(raw.replace(',', '.'));
+    }
 
     private final InMemoryListProvider listProvider = new InMemoryListProvider();
     private final InMemoryEventStore eventStore = InMemoryEventStore.unbounded();
@@ -132,7 +138,7 @@ public class YggdrasilStepDefinitions {
         assertEquals(expectedDecision, lastResult.decision());
     }
 
-    @E("o score final deve ser {double}")
+    @E("o score final deve ser {decimal}")
     public void verificarScore(double expectedScore) {
         assertEquals(expectedScore, lastResult.score(), 0.0001);
     }
@@ -250,13 +256,13 @@ public class YggdrasilStepDefinitions {
         assertEquals(expectedCount, lastReport.decisionTransitions().get(from).get(to));
     }
 
-    @E("o Champion deve ter catch rate de {double} e false positive rate de {double}")
+    @E("o Champion deve ter catch rate de {decimal} e false positive rate de {decimal}")
     public void verificarMetricasChampion(double catchRate, double fpr) {
         assertEquals(catchRate, lastReport.champion().confusionMetrics().catchRate(), 0.0001);
         assertEquals(fpr, lastReport.champion().confusionMetrics().falsePositiveRate(), 0.0001);
     }
 
-    @E("o Challenger deve ter catch rate de {double} e false positive rate de {double}")
+    @E("o Challenger deve ter catch rate de {decimal} e false positive rate de {decimal}")
     public void verificarMetricasChallenger(double catchRate, double fpr) {
         assertEquals(catchRate, lastReport.challenger().confusionMetrics().catchRate(), 0.0001);
         assertEquals(fpr, lastReport.challenger().confusionMetrics().falsePositiveRate(), 0.0001);
@@ -400,7 +406,7 @@ public class YggdrasilStepDefinitions {
         assertEquals(secondId, lastSearchPage.items().get(1).eventId());
     }
 
-    @E("a agregação {string} da pesquisa deve ser {double}")
+    @E("a agregação {string} da pesquisa deve ser {decimal}")
     public void verificarAgregacaoNumerica(String name, double expected) {
         Object actual = lastSearchPage.aggregations().get(name);
         assertNotNull(actual, "Missing search aggregation: " + name);
@@ -541,7 +547,7 @@ public class YggdrasilStepDefinitions {
         lastResult = results.get(results.size() - 1);
     }
 
-    @E("o atributo derivado numérico {string} deve ser aproximadamente {double}")
+    @E("o atributo derivado numérico {string} deve ser aproximadamente {decimal}")
     public void verificarAtributoDerivadoAproximado(String name, double expected) {
         Object actual = lastResult.derivedAttributes().get(name);
         assertNotNull(actual, "Missing derived attribute: " + name);
@@ -580,14 +586,14 @@ public class YggdrasilStepDefinitions {
         assertEquals(expectedCount, lastMultiReports.size());
     }
 
-    @E("o relatório {int} deve registrar {long} decisões alteradas com catch rate de {double}")
+    @E("o relatório {int} deve registrar {long} decisões alteradas com catch rate de {decimal}")
     public void verificarRelatorioParaleloCatchRate(int oneBasedIndex, long changedCount, double catchRate) {
         SimulationReport report = lastMultiReports.get(oneBasedIndex - 1);
         assertEquals(changedCount, report.changedEventCount());
         assertEquals(catchRate, report.challenger().confusionMetrics().catchRate(), 0.0001);
     }
 
-    @E("o relatório {int} deve registrar {long} decisões alteradas com false positive rate de {double}")
+    @E("o relatório {int} deve registrar {long} decisões alteradas com false positive rate de {decimal}")
     public void verificarRelatorioParaleloFpr(int oneBasedIndex, long changedCount, double fpr) {
         SimulationReport report = lastMultiReports.get(oneBasedIndex - 1);
         assertEquals(changedCount, report.changedEventCount());
