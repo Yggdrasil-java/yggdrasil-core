@@ -1,5 +1,6 @@
 package dev.yggdrasil.core.serialization;
 
+import dev.yggdrasil.core.client.RuntimeModelSnapshot;
 import dev.yggdrasil.core.engine.EvaluationResult;
 import dev.yggdrasil.core.model.ModelRevision;
 import dev.yggdrasil.core.profiling.EventPage;
@@ -13,6 +14,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -24,6 +26,7 @@ import java.util.Objects;
 public final class ModelSerializer {
 
     private static final TypeReference<LinkedHashMap<String, Object>> MAP_TYPE = new TypeReference<>() {};
+    private static final TypeReference<List<EvaluationResult>> EVALUATION_RESULT_LIST_TYPE = new TypeReference<>() {};
 
     private final JsonMapper jsonMapper;
 
@@ -93,6 +96,31 @@ public final class ModelSerializer {
 
     public String toJson(EvaluationResult result) {
         return write(result, false, "EvaluationResult");
+    }
+
+    public EvaluationResult evaluationResultFromJson(String json) {
+        try {
+            return jsonMapper.readValue(json, EvaluationResult.class);
+        } catch (JacksonException e) {
+            throw new RuleSerializationException("Failed to deserialize EvaluationResult from JSON", e);
+        }
+    }
+
+    public List<EvaluationResult> evaluationResultListFromJson(String json) {
+        try {
+            List<EvaluationResult> list = jsonMapper.readValue(json, EVALUATION_RESULT_LIST_TYPE);
+            return list == null ? List.of() : list;
+        } catch (JacksonException e) {
+            throw new RuleSerializationException("Failed to deserialize EvaluationResult list from JSON", e);
+        }
+    }
+
+    public RuntimeModelSnapshot runtimeSnapshotFromJson(String json) {
+        try {
+            return jsonMapper.readValue(json, RuntimeModelSnapshot.class);
+        } catch (JacksonException e) {
+            throw new RuleSerializationException("Failed to deserialize RuntimeModelSnapshot from JSON", e);
+        }
     }
 
     public String toPrettyJson(EvaluationResult result) {

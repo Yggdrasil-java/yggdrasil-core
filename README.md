@@ -45,12 +45,40 @@ EventRecord event = new EventRecord(
 EvaluationResult result = engine.evaluate(compiled, event, EvaluationOptions.defaults());
 ```
 
+## Control Plane SDK (`dev.yggdrasil.core.client`)
+
+Manage Mandators, Reference Lists, Rules, Simulations and 4-Eyes governance visually in Docker (`yggdrasil-infra`), and consume the active Champion from any Java 25 application using zero extra dependencies:
+
+### 1. Embedded Hot-Sync Mode (Microseconds In-Process)
+Automatically syncs the active Champion `ModelRevision` + `ReferenceList`s from the Docker Control Plane on a Virtual Thread and evaluates locally in RAM with lock-free atomic hot-swaps (and full resilience if the Control Plane is temporarily offline):
+```java
+YggdrasilClientConfig config = YggdrasilClientConfig.builder("http://localhost:8080", "banco-pix-demo")
+    .apiKey("ygg_live_your_api_key")
+    .syncInterval(Duration.ofSeconds(15))
+    .build();
+
+try (YggdrasilEmbeddedClient engine = YggdrasilEmbeddedClient.connect(config, "pix.fraud")) {
+    EvaluationResult verdict = engine.evaluate(Map.of(
+        "amount", 6500.0,
+        "payee", Map.of("pixKey", "fornecedor@pix.br"),
+        "device", Map.of("country", "BR")
+    ));
+}
+```
+
+### 2. Remote Evaluation Mode (REST + API Key)
+```java
+try (YggdrasilRemoteClient client = new YggdrasilRemoteClient(config)) {
+    EvaluationResult verdict = client.evaluate("pix.fraud", Map.of("amount", 6500.0));
+}
+```
+
 ## Maven Dependency (GitHub Packages)
 
 ```xml
 <dependency>
     <groupId>dev.yggdrasil</groupId>
     <artifactId>yggdrasil-core</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 </dependency>
 ```

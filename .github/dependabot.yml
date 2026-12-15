@@ -4,7 +4,24 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      maven-dependencies:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "org.junit.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "io.cucumber:*"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
