@@ -41,7 +41,7 @@
         <jackson.version>3.0.3</jackson.version>
         <junit.version>5.11.4</junit.version>
         <junit-platform.version>1.11.4</junit-platform.version>
-        <cucumber.version>7.20.1</cucumber.version>
+        <cucumber.version>8.1.0</cucumber.version>
     </properties>
 
     <dependencies>
