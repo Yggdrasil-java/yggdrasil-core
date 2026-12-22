@@ -38,10 +38,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>25</java.version>
         <maven.compiler.release>25</maven.compiler.release>
-        <jackson.version>3.0.3</jackson.version>
-        <junit.version>5.11.4</junit.version>
-        <junit-platform.version>1.11.4</junit-platform.version>
-        <cucumber.version>7.20.1</cucumber.version>
+        <jackson.version>3.3.1</jackson.version>
+        <junit.version>5.14.5</junit.version>
+        <junit-platform.version>1.14.5</junit-platform.version>
+        <cucumber.version>7.34.9</cucumber.version>
     </properties>
 
     <dependencies>
